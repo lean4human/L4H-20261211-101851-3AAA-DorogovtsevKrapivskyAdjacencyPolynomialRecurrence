@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-101851-3AAA-DorogovtsevKrapivskyAdjacencyPolynomialRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T_0$ consist of a single vertex. At each step, retain the whole previous graph and attach one distinct new leaf to each vertex of that graph. Denote the resulting tree at generation $n$ by $T_n$. This is the deterministic simplicial complex model constrained to dimension one, $\\mathrm{DSC}(1)$.\n\nLet $A_n$ be the adjacency matrix of $T_n$, which has $2^n$ vertices, and let\n$$\\Upsilon_n(\\lambda)=\\det(\\lambda I_{2^n}-A_n)\\in\\mathbb{Z}[\\lambda].$$\nThe initial characteristic polynomial is $\\Upsilon_1(\\lambda)=\\lambda^2-1$. Prove that for every integer $n\\geq 1$,\n$$\\Upsilon_{n+1}(\\lambda)=\\left(\\Upsilon_n(\\lambda)-\\lambda\\prod_{i=1}^{n-1}\\Upsilon_i(\\lambda)\\right)\\left(\\Upsilon_n(\\lambda)+\\lambda\\prod_{i=1}^{n-1}\\Upsilon_i(\\lambda)\\right).$$\nThe product is one when $n=1$. Equivalently, the conjectured recurrence is\n$$\\Upsilon_{n+1}(\\lambda)=\\Upsilon_n(\\lambda)^2-\\lambda^2\\left(\\prod_{i=1}^{n-1}\\Upsilon_i(\\lambda)\\right)^2.$$",
+          "title": "Adjacency characteristic polynomial recurrence for deterministic simplicial trees",
+          "value": "The recurrence would yield the full adjacency characteristic polynomial of each generation from the first polynomial and therefore determine the adjacency spectra with multiplicities."
+        },
+        "zh": {
+          "statement": "令 $T_0$ 为仅含一个顶点的图。每一步保留上一代的全部顶点及边，并给上一代图中的每个顶点恰好连接一个互异的新叶顶点。记第 $n$ 代所得的树为 $T_n$。这是维数限制为一的确定性单纯复形模型 $\\mathrm{DSC}(1)$。\n\n令 $A_n$ 为具有 $2^n$ 个顶点的树 $T_n$ 的邻接矩阵，并令\n$$\\Upsilon_n(\\lambda)=\\det(\\lambda I_{2^n}-A_n)\\in\\mathbb{Z}[\\lambda].$$\n第一代的特征多项式为 $\\Upsilon_1(\\lambda)=\\lambda^2-1$。证明对每个整数 $n\\geq 1$ 都有\n$$\\Upsilon_{n+1}(\\lambda)=\\left(\\Upsilon_n(\\lambda)-\\lambda\\prod_{i=1}^{n-1}\\Upsilon_i(\\lambda)\\right)\\left(\\Upsilon_n(\\lambda)+\\lambda\\prod_{i=1}^{n-1}\\Upsilon_i(\\lambda)\\right).$$\n当 $n=1$ 时，空积等于一。该猜想递推式等价于\n$$\\Upsilon_{n+1}(\\lambda)=\\Upsilon_n(\\lambda)^2-\\lambda^2\\left(\\prod_{i=1}^{n-1}\\Upsilon_i(\\lambda)\\right)^2.$$",
+          "title": "确定性单纯树的邻接特征多项式递推猜想",
+          "value": "这一递推将从第一代的特征多项式确定每一代的完整邻接特征多项式，从而给出计及重数的邻接谱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. N. Dorogovtsev",
+          "P. L. Krapivsky"
+        ],
+        "locator": "Section Three, subsection C, equations one hundred eight and one hundred twelve, printed and PDF page eleven. The constrained growth model is defined in Section Three, subsection A, pages eight and nine.",
+        "path": "README.md",
+        "prior_credit": "Dorogovtsev and Krapivsky computed the adjacency characteristic polynomials through generation nine and conjectured that the observed recurrence continues. Their preprint also cites earlier studies of the tree family in the discussion of constrained growth.",
+        "revision": "e65b72bce37ea779948309228a6b2a9fe0da9a57",
+        "sha256": "30b6ee5aa26fbc6e298f5a14370a2cd3af152ca76d261f7157430265eba50a47"
+      },
+      "state": "preparing",
+      "target_digest": "d48215f237cc9c7498c96ba86415f765eba17329f2290c82828a016209590ee3"
+    }
+  }
 }
