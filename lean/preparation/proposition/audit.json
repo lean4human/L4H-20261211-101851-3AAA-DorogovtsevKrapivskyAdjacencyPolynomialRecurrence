@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Generation zero is a singleton with no edges, and the first successor has precisely two vertices connected by a single undirected edge.",
+      "clause": "growth",
+      "conclusion": "The recursive matrix on a finite index set represents exactly the tree obtained by preserving old edges and appending one new leaf per old vertex at each step.",
+      "definitions": "The zero-generation adjacency function is zero, and the successor function retains old entries while placing one edge between each old label and its shifted new label.",
+      "dependencies": "The construction uses natural-number recursion, integer entries and finite matrix indices from Mathlib. The asserted polynomial recurrence is not part of the graph definition.",
+      "hypotheses": "Dimension one is built into the growth rule because the rule attaches a vertex only to a previous vertex. No higher-dimensional face is used as a parent.",
+      "nonvacuity": "The recurrence explicitly constructs finite vertex labels for each generation with no extra existence or consistency premise to be discharged.",
+      "quantifiers": "The recursive family is defined at every natural-number generation starting at zero, matching the single fixed generation process in the original model.",
+      "scope_and_credit": "The seed is specified in the abstract and the constrained rule is described in Section Three, subsection A, pages eight and nine of Dorogovtsev and Krapivsky.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original vertex has label zero. At the first step the new label is one and the parent-edge test holds in both directions between the two labels.",
+      "clause": "labeling-and-adjacency",
+      "conclusion": "The graph is simple and unweighted, with one on adjacent ordered pairs and zero otherwise. Retained edges and new parent edges give the simultaneous step.",
+      "definitions": "Each label below the old vertex count retains its index, and its unique newborn leaf has that count added to the label. The two edge tests exchange the endpoints.",
+      "dependencies": "Finite indices enforce the vertex range and recursive old entries enforce preservation. No assumption about the polynomial or its roots constrains the matrix.",
+      "hypotheses": "The old range and new range are disjoint, the new labels are distinct, and the symmetric parent-edge condition excludes loops and new-to-new edges.",
+      "nonvacuity": "The new label of each old vertex lies within the doubled index range, so the graph actually contains every required leaf and loses no old vertex.",
+      "quantifiers": "At each successor step the case distinction applies to all pairs of vertex labels in the finite index set of that generation.",
+      "scope_and_credit": "These labels are a concrete realization of the constrained growth definition and the vertex count in equation seventy-five on page nine. Relabeling leaves characteristic polynomials invariant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At generation zero the characteristic polynomial is that of the one-by-one zero matrix. Generation one uses the two-by-two adjacency matrix of an edge.",
+      "clause": "characteristic-polynomial",
+      "conclusion": "The symbol U in Lean is the characteristic polynomial of the actual adjacency matrix and has integer coefficients as stipulated in the manuscript.",
+      "definitions": "The matrix characteristic polynomial in Mathlib is the determinant of the variable times identity minus the matrix, with polynomial coefficients in the integer ring.",
+      "dependencies": "The standard Matrix.charpoly construction supplies the polynomial independently of the recurrence. Polynomial.X denotes the formal variable.",
+      "hypotheses": "The dimension of the square matrix is the number of tree vertices from equation seventy-five, and each integer entry is determined by adjacency.",
+      "nonvacuity": "There is a matrix for every generation, including zero, and no premise assumes the desired recurrence or leaves the polynomial family arbitrary.",
+      "quantifiers": "One polynomial is associated to each natural-number generation by a single locally defined family of finite integer matrices.",
+      "scope_and_credit": "Section Three, subsection C, page eleven defines the generation characteristic polynomial of the adjacency matrix. Equation seventy-five gives its matrix dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial at generation zero is not the recurrence starting value. The first generation is the specified starting point of the paper.",
+      "clause": "initial-polynomial",
+      "conclusion": "The equality is exactly the expansion of the two linear factors in equation one hundred eight, with leading coefficient one and constant coefficient negative one.",
+      "definitions": "The first-generation polynomial is the characteristic polynomial of the matrix of the edge, and the square of the formal variable is reduced by the integer one.",
+      "dependencies": "The identity uses the same Matrix.charpoly family as the universal recurrence and the integer polynomial ring. It needs no separately supplied initial polynomial.",
+      "hypotheses": "The seed and one-leaf attachment rule fix the first-generation graph without additional hypotheses on eigenvalues or coefficients.",
+      "nonvacuity": "The equality is requested for the concretely constructed first-generation matrix as a conclusion, so it cannot supply a circular assumption for the recurrence.",
+      "quantifiers": "The initial equality is a separate conjunct about the first generation, outside the universal recurrence quantified over later indices.",
+      "scope_and_credit": "Equation one hundred eight on page eleven of the original preprint states the exact initial factorization, which the frozen manuscript expands.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At generation one the finite interval is empty and its product is the multiplicative identity, precisely the convention stated immediately after equation one hundred twelve.",
+      "clause": "recurrence-and-empty-product",
+      "conclusion": "The equality places the next generation on the left and the current polynomial minus and plus the variable times the preceding product as the two factors on the right.",
+      "definitions": "The product over the finite half-open interval from one to the generation index has exactly the factors with indices one through the preceding generation.",
+      "dependencies": "The product and equality are interpreted in the commutative ring of integer polynomials. All factors use the independently defined characteristic polynomial family.",
+      "hypotheses": "The only explicit index restriction is that the generation is at least one. The adjacency matrices and characteristic polynomials are fixed by the previous definitions.",
+      "nonvacuity": "Generation one and every larger natural number satisfy the index restriction. No condition assumes the equality in advance or excludes later generations.",
+      "quantifiers": "The natural-number universal quantifier with the lower bound one covers exactly every positive integer generation, with no upper bound at nine.",
+      "scope_and_credit": "Dorogovtsev and Krapivsky explicitly guessed the observed pattern extends beyond their nine computed generations. This is equation one hundred twelve on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the first generation the preceding product is one, and the difference-of-squares expression reduces to the first computed successor form in equation one hundred nine.",
+      "clause": "equivalent-square-difference",
+      "conclusion": "The factored equality in Lean and the displayed square-difference equality are equivalent because multiplying the two factors cancels their mixed terms.",
+      "definitions": "The square of the current characteristic polynomial is reduced by the square of the formal variable multiplied by the square of the preceding polynomial product.",
+      "dependencies": "Only the standard commutative-ring identity is used to identify the two displays. No proof of the conjectured recurrence is used for that identification.",
+      "hypotheses": "The equality is over the integer polynomial ring, whose commutative multiplication permits the difference-of-squares identity without extra premises.",
+      "nonvacuity": "The equivalent display introduces no new free variables, root choices, or premises. It is the same equality for the same constructed matrices.",
+      "quantifiers": "The equivalent expression has the same universal range of positive integer generation indices as the preceding factored recurrence.",
+      "scope_and_credit": "The product form is quoted from equation one hundred twelve. The square-difference display is an algebraic restatement of that same conjecture, consistent with equations one hundred nine through one hundred eleven.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2a518fc290736bcb5f46f90c2f57214a44fc3b582ac2742ae00474f6f77f15dc",
+  "repository": "lean4human/L4H-20261211-101851-3AAA-DorogovtsevKrapivskyAdjacencyPolynomialRecurrence",
+  "reviewer_operation": "site-review-8j_NgQx7A-zwzLqCi54auJNm5SCvaJ0dFHpKVXIULp8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original preprint explicitly conjectures the continuation of the observed characteristic-polynomial recurrence beyond the nine computed generations. The six clauses account for the seed, growth and adjacency labeling, the actual characteristic polynomial, its first-generation value, the full positive-integer recurrence including the empty product, and its equivalent square-difference display. No material mathematical condition has been dropped or supplied as an extra premise. The adjacent independently proposed Laplacian recurrence and unconstrained upper-degree questions concern different quantities. The preprint is cited directly and its historical conjecture status is preserved.",
+  "source_digest": "30b6ee5aa26fbc6e298f5a14370a2cd3af152ca76d261f7157430265eba50a47",
+  "target_id": "proposition"
+}

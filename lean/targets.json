@@ -24,6 +24,30 @@
           "value": "这一递推将从第一代的特征多项式确定每一代的完整邻接特征多项式，从而给出计及重数的邻接谱。"
         }
       },
+      "review": {
+        "boundary_cases": "The seed has one isolated vertex. Generation one has one edge and is the initial polynomial index. The first recurrence uses the empty product, while every later recurrence uses exactly the earlier positive-generation polynomials.",
+        "correspondence": {
+          "conclusion": "The conjunction fixes the initial characteristic polynomial and asserts the product-form recurrence for every allowed generation. The alternative difference-of-squares form expresses the same equality.",
+          "correspondence": "Natural-number recursion realizes the graph on consecutive finite labels, Matrix.charpoly yields its actual integer polynomial, and the finite half-open interval product implements exactly the stated earlier-generation product.",
+          "definitions": "The abstract and Section Three, subsection A define the singleton seed and dimension-one constrained growth. Equation seventy-five gives the doubled vertex count and subsection C defines the adjacency characteristic polynomial.",
+          "hypotheses": "The family is the specific constrained tree process with distinct new leaves on all old vertices at each simultaneous step. The index in the conjectured recurrence is every positive integer.",
+          "reviewer": "site-review-8j_NgQx7A-zwzLqCi54auJNm5SCvaJ0dFHpKVXIULp8",
+          "scope": "This is the standalone adjacency characteristic polynomial conjecture in subsection C. The unconstrained degree-set conjecture in Section Two and the constrained tree Laplacian polynomial conjecture in subsection D have distinct quantities and separate source locations.",
+          "source_statement": "The first-generation initial value and uniform adjacency characteristic polynomial recurrence are stated in equations one hundred eight and one hundred twelve on page eleven, with the lower bound and empty-product convention following the latter equation."
+        },
+        "dependencies": "The frozen target uses Mathlib natural-number recursion, finite indices, finite products and matrix characteristic polynomials. The existing fixed upper-degree-set theorem does not entail the spectral recurrence. Elaboration remains a service and repository CI responsibility.",
+        "domains": "The generation and labels are natural numbers, bounded vertex indices form finite sets of cardinality given by successive doubling, and polynomials have integer coefficients with a formal indeterminate.",
+        "evidence": {
+          "audit_sha256": "d355ba06e0dd7899125f90c2d21554e66f12def1a3868c83cb51de135d935025",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2a518fc290736bcb5f46f90c2f57214a44fc3b582ac2742ae00474f6f77f15dc"
+        },
+        "nonvacuity": "The matrices are defined for every generation by an explicit total recursion, and the positive-generation range is inhabited. The claimed equalities are conclusions about their characteristic polynomials.",
+        "preparer": "site-publication-e65b72bce37ea779948309228a6b2a9fe0da9a57",
+        "reviewer": "site-review-8j_NgQx7A-zwzLqCi54auJNm5SCvaJ0dFHpKVXIULp8",
+        "source_sha256": "30b6ee5aa26fbc6e298f5a14370a2cd3af152ca76d261f7157430265eba50a47",
+        "target_digest": "d48215f237cc9c7498c96ba86415f765eba17329f2290c82828a016209590ee3"
+      },
       "source": {
         "authors": [
           "S. N. Dorogovtsev",
@@ -35,7 +59,7 @@
         "revision": "e65b72bce37ea779948309228a6b2a9fe0da9a57",
         "sha256": "30b6ee5aa26fbc6e298f5a14370a2cd3af152ca76d261f7157430265eba50a47"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d48215f237cc9c7498c96ba86415f765eba17329f2290c82828a016209590ee3"
     }
   }
